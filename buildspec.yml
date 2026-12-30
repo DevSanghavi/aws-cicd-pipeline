@@ -1,0 +1,11 @@
+version: 0.2
+phases:
+  build:
+    commands:
+      - test -s site/index.html
+      - test -s site/error.html
+      - grep -q "</html>" site/index.html
+artifacts:
+  base-directory: site
+  files:
+    - "**/*"
